@@ -1,0 +1,9 @@
+{
+  "projectId": "de5e6a74-2c55-465b-b393-867139e57094",
+  "createdAt": 1773759775150,
+  "version": "1.0.0",
+  "startupCommands": [
+    "npm install; npm run dev"
+  ],
+  "templateId": "nextjs"
+}

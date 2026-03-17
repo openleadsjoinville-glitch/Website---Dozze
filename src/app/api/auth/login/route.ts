@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     }
 
     // Env-var fallback (backwards-compat during first deploy)
-    const adminEmail = process.env.ADMIN_EMAIL || 'admin@dozze.com.br'
+    const adminEmail = process.env.ADMIN_EMAIL || 'admin@dozzebusiness.com.br'
     const adminPassword = process.env.ADMIN_PASSWORD || 'admin123'
     if (email === adminEmail && password === adminPassword) {
       const token = await createToken(email)

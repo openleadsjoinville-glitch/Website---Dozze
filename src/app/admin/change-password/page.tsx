@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { Logo } from '@/components/ui/logo'
-import { Eye, EyeOff, Lock, Loader2, Check } from 'lucide-react'
+import { Eye, EyeOff, Lock, Loader2, Check, ArrowLeft } from 'lucide-react'
 
 export default function ChangePasswordPage() {
   const [newPassword, setNewPassword] = useState('')
@@ -48,8 +49,8 @@ export default function ChangePasswordPage() {
         <div className="flex flex-col items-center gap-3">
           <Logo isDark />
           <div className="text-center mt-2">
-            <p className="text-[#C8F135] text-xs font-bold tracking-[0.4em] uppercase mb-1">Primeiro Acesso</p>
-            <h1 className="text-white text-2xl font-black tracking-tight">Crie sua senha</h1>
+            <p className="text-[#C8F135] text-xs font-bold tracking-[0.4em] uppercase mb-1">Segurança</p>
+            <h1 className="text-white text-2xl font-black tracking-tight">Alterar senha</h1>
             <p className="text-white/40 text-sm mt-1">Escolha uma senha segura para continuar.</p>
           </div>
         </div>
@@ -117,10 +118,17 @@ export default function ChangePasswordPage() {
             ) : loading ? (
               <><Loader2 size={14} className="animate-spin" /> Salvando...</>
             ) : (
-              'Definir senha'
+              'Salvar nova senha'
             )}
           </button>
         </form>
+
+        <Link
+          href="/admin"
+          className="flex items-center justify-center gap-1.5 text-white/30 hover:text-white/60 text-xs transition-colors"
+        >
+          <ArrowLeft size={12} /> Voltar ao painel
+        </Link>
       </div>
     </div>
   )

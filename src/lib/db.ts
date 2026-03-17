@@ -14,6 +14,10 @@ function migrate(db: Database.Database) {
   if (!pvCols.includes('duration_seconds')) db.exec('ALTER TABLE page_views ADD COLUMN duration_seconds INTEGER DEFAULT NULL')
   if (!pvCols.includes('user_agent')) db.exec('ALTER TABLE page_views ADD COLUMN user_agent TEXT DEFAULT NULL')
 
+  // Migrate old default email to new default email
+  db.prepare("UPDATE admin_users SET email = ? WHERE email = ?")
+    .run('admin@dozzebusiness.com.br', 'admin@dozze.com.br')
+
   db.exec(`
     CREATE TABLE IF NOT EXISTS admin_users (
       id                  INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -93,7 +97,7 @@ function init(): Database.Database {
   // Seed first admin user from env vars if table is empty
   const userCount = (db.prepare('SELECT COUNT(*) as c FROM admin_users').get() as { c: number }).c
   if (userCount === 0) {
-    const email = process.env.ADMIN_EMAIL || 'admin@dozze.com.br'
+    const email = process.env.ADMIN_EMAIL || 'admin@dozzebusiness.com.br'
     const password = process.env.ADMIN_PASSWORD || 'admin123'
     db.prepare(
       'INSERT INTO admin_users (name, email, password_hash, role, must_change_password) VALUES (?, ?, ?, ?, ?)'

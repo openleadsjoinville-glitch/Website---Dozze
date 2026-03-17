@@ -5,5 +5,7 @@
   "startupCommands": [
     "npm install; npm run dev"
   ],
-  "templateId": "nextjs"
+  "templateId": "nextjs",
+  "vercelProjectId": "prj_16i8K4v8n2hLusaa9nhAdZZZJPlL",
+  "deployedWithUserToken": false
 }

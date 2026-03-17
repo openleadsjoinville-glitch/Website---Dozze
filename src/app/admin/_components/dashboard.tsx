@@ -4,13 +4,14 @@ import React, { useState, useEffect, useRef } from 'react'
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from 'recharts'
+import Link from 'next/link'
 import { LogoutButton } from './logout-button'
 import {
   Eye, TrendingUp, Calendar, Globe2, Save, Check, BarChart2,
   Home, Users, Briefcase, GraduationCap, UserSearch, Mail,
   Settings, Plus, Trash2, ChevronDown, ChevronUp,
   ClipboardList, Download, Upload, Pencil, RefreshCw, X, FileText, Loader2,
-  Clock, Activity, Monitor, Link2, Sun, Moon, UserCog, ArrowRight,
+  Clock, Activity, Monitor, Link2, Sun, Moon, UserCog, ArrowRight, Lock,
 } from 'lucide-react'
 import type { Leader, TrainingEvent, ServicePilar, ServiceDiff, AcademiaMethodologyStep, AcademiaProgram, RecrutamentoStep, RecrutamentoDiff, RecrutamentoPosition } from '@/lib/site-content'
 import { defaultContent } from '@/lib/site-content'
@@ -2161,6 +2162,13 @@ export function AdminDashboard({
             {isDark ? <Sun size={12} /> : <Moon size={12} />}
             {isDark ? 'Claro' : 'Escuro'}
           </button>
+          <Link
+            href="/admin/change-password"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-bold tracking-widest uppercase transition-colors hover:opacity-80"
+            style={{ borderColor: 'var(--adm-border)', color: 'var(--adm-text)', backgroundColor: 'var(--adm-surface)' }}
+          >
+            <Lock size={12} /> Senha
+          </Link>
           <LogoutButton />
         </div>
       </header>

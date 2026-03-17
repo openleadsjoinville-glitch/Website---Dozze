@@ -35,9 +35,9 @@ export async function POST(request: Request) {
     }
 
     // Env-var fallback (backwards-compat during first deploy)
-    const adminEmail = process.env.ADMIN_EMAIL || 'admin@dozzebusiness.com.br'
-    const adminPassword = process.env.ADMIN_PASSWORD || 'admin123'
-    if (email === adminEmail && password === adminPassword) {
+    const adminEmail = process.env.ADMIN_EMAIL
+    const adminPassword = process.env.ADMIN_PASSWORD
+    if (adminEmail && adminPassword && email === adminEmail && password === adminPassword) {
       const token = await createToken(email)
       const response = NextResponse.json({ ok: true, mustChangePassword: false })
       response.cookies.set(COOKIE_NAME, token, {

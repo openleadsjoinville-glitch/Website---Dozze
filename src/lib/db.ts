@@ -97,8 +97,9 @@ function init(): Database.Database {
   // Seed first admin user from env vars if table is empty
   const userCount = (db.prepare('SELECT COUNT(*) as c FROM admin_users').get() as { c: number }).c
   if (userCount === 0) {
-    const email = process.env.ADMIN_EMAIL || 'admin@dozzebusiness.com.br'
-    const password = process.env.ADMIN_PASSWORD || 'admin123'
+    const email = process.env.ADMIN_EMAIL ?? 'admin@dozzebusiness.com.br'
+    const password = process.env.ADMIN_PASSWORD
+    if (!password) throw new Error('ADMIN_PASSWORD env var is required to seed the first admin user')
     db.prepare(
       'INSERT INTO admin_users (name, email, password_hash, role, must_change_password) VALUES (?, ?, ?, ?, ?)'
     ).run('Admin', email, hashPassword(password), 'superadmin', 0)
